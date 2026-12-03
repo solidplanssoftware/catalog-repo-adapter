@@ -1,0 +1,13 @@
+schemaVersion: 0.0.0-dev
+pkgs:
+  language:
+    typescript-core:
+      versions:
+        0.0.0:
+          label: typescript-core
+          name: typescript-core
+          type: local
+          path: language/typescript-core/0.0.0/typescript-core-0.0.0.zip
+          version: 0.0.0
+          digest: cc503dc6800d98e8bed1e09e4966f44b6f86c264b006569524755c22a6a378d9
+          registeredAt: 2026-11-28T07:03:50.068982+00:00[UTC]
