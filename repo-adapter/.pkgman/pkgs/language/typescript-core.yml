@@ -9,5 +9,5 @@ pkgs:
           type: local
           path: language/typescript-core/0.0.0/typescript-core-0.0.0.zip
           version: 0.0.0
-          digest: 8fd5245dbd7e4c1a9bd4ed20bd8c6022bf6b7d433d89b90ad6b93ae4aa651958
-          registeredAt: 2026-12-04T04:22:15.335599+00:00[UTC]
+          digest: 9213279bc93f084c7e175a6d0f4d2ccb0934dd4d244d14498bc8823df4111fcb
+          registeredAt: 2026-12-04T04:34:40.636822+00:00[UTC]

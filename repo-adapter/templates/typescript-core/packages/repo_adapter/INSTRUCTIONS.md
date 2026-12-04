@@ -8,7 +8,7 @@ This file is versioned with the core because it describes what this version of t
 
 ## The toolchain is the package's own
 
-A TypeScript repository states its tools in `package.json` and pins them in its lock file. The gate runs them through npm scripts, and the adapter document names those scripts for each verb. It never names a tool binary directly, so the version the lock file pins is the version that runs:
+A TypeScript repository states its tools in `package.json` and pins them in its lock file. The gate runs them through npm scripts, and the adapter document names those scripts for each verb, or a tool through `npx`, which runs the copy the lock file installed. Either way the version the lock file pins is the version that runs:
 
 | Verb        | Runs                   | What the script holds                                                                                          |
 | ----------- | ---------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -53,7 +53,7 @@ An import made from a test file is a `testDependencies` edge and never a runtime
 `discover_dependency_groups` reads each source file's imports without a TypeScript parser. These conventions are what keep its answer right:
 
 - **Relative specifiers are resolved as TypeScript resolves them:** the path as written, then with each of `.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs`, `.cjs` and `.astro`, then as a directory's `index.*`. A specifier written `./x.js` that names `./x.ts` reaches the `.ts` file. The file found is attributed to the module whose root is the deepest directory holding it.
-- **A bare specifier names another module by the `name` in the `package.json` at that module's root**, or by the package the manifest maps it to. Anything else is a third-party package and no edge.
+- **A bare specifier names another module by the `name` in the `package.json` at that module's root**, or by the key `dev`'s module map gives it, which is the module root's dotted path. Anything else is a third-party package and no edge.
 - **No tsconfig `paths` aliases.** The core does not read them, so an import through an alias is no edge, and a dependency written that way goes undeclared. Cross a module boundary with a relative specifier, or with the package name of a module that has its own `package.json`.
 - **A type-only import is spelled as a whole statement:** `import type { X } from "..."` or `export type { X } from "..."`. The compiler erases it, and the core files it as a `devDependencies` edge (`detectedDev`). The inline form `import { type X, y }` is read as a runtime import, because the statement survives compilation. An import seen both ways counts as runtime.
 - **Dynamic imports take a literal string.** `import("./x")` and `require("./x")` are read only where the specifier is a literal, so an import built from a variable is invisible to the graph.
