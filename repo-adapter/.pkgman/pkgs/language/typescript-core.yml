@@ -1,4 +1,4 @@
-schemaVersion: 0.0.0-dev
+schemaVersion: 0.0.0
 pkgs:
   language:
     typescript-core:
@@ -9,5 +9,5 @@ pkgs:
           type: local
           path: language/typescript-core/0.0.0/typescript-core-0.0.0.zip
           version: 0.0.0
-          digest: cc503dc6800d98e8bed1e09e4966f44b6f86c264b006569524755c22a6a378d9
-          registeredAt: 2026-11-28T07:03:50.068982+00:00[UTC]
+          digest: 9213279bc93f084c7e175a6d0f4d2ccb0934dd4d244d14498bc8823df4111fcb
+          registeredAt: 2026-12-04T04:34:40.636822+00:00[UTC]
