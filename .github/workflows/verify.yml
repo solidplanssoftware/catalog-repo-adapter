@@ -16,7 +16,9 @@
 # app's installation reaches -- the tree and every source repository a
 # release names. A repository holding no `CI_APP_ID` fails at that step,
 # naming it. It runs on `pull_request` and never on `pull_request_target`, so
-# a fork's pull request is handed no credential.
+# a fork's pull request is handed no credential. Where the configuration
+# names the tree by a repository variable, the job runs only in a repository
+# stating that variable.
 name: verify
 on:
   pull_request:
@@ -29,6 +31,9 @@ env:
 jobs:
   verify:
     runs-on: 'ubuntu-latest'
+    # Only where this repository states the tree it checks out: a fork
+    # of these catalogs inherits a check that does nothing until then.
+    if: ${{ vars.CATALOG_TREE_REPOSITORY != '' }}
     permissions:
       contents: read
     steps:
@@ -50,7 +55,7 @@ jobs:
       - name: check out the tree
         uses: actions/checkout@v4
         with:
-          repository: 'solidplanssoftware/platform'
+          repository: '${{ vars.CATALOG_TREE_REPOSITORY }}'
           ref: 'master'
           path: platform
           submodules: true
