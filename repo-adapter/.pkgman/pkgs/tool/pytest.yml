@@ -1,0 +1,32 @@
+schemaVersion: 0.0.0
+pkgs:
+  tool:
+    pytest:
+      versions:
+        0.1.0:
+          label: pytest
+          name: pytest
+          type: local
+          path: tool/pytest/0.1.0
+          version: 0.1.0
+          sha: 1472ad99292d3501ba5d29307809e1655e2d747c
+          shaKind: commit
+          registeredAt: 2026-12-12T23:37:40+00:00[UTC]
+          dependencies:
+          - coordinate: logger:logger@0.1.0
+            sha: d1f897cc44daa5704b9a5f02ac79c755465d98fd
+          - coordinate: logger:logger-pwsh@0.1.0
+            sha: eb398d4c8547839b0a860120b0bfb23f0a4496d6
+          - coordinate: logger:logger-sh@0.1.0
+            sha: 853993e857f9bca34acd22ae65878df9362c72fd
+          - coordinate: manifest:manifest@0.1.0
+            sha: 70b62c9b75147ba06227cd81815597ab0247e5a3
+          - coordinate: process:process@0.1.0
+            sha: b4e9330f039c2a76e36b7cecca7e4659ffe26d50
+          - coordinate: repo-adapter-api:repo-adapter-api@0.1.0
+            sha: fd6d09a1e3dac582fe99a5dbf865dbeb5df8662a
+          - coordinate: schema:schema@0.1.0
+            sha: ec27937ce5d804eb2bf030be43ec48f28afd5d4d
+          - coordinate: type:type@0.1.0
+            sha: 68d7e9c5161903d06aabf3d89330bab4fdc7da63
+          audience: public
