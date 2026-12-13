@@ -12,6 +12,550 @@ pkgs:
           sha: 1472ad99292d3501ba5d29307809e1655e2d747c
           shaKind: commit
           registeredAt: 2026-12-12T23:37:40+00:00[UTC]
+          releaseNotes:
+            changes:
+            - pullRequest: 5
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/5
+              summary: Updated the Python adapter's comments command to return each
+                comment with its line number, matching the updated contract, and documented
+                where generated code comes from.
+            - pullRequest: 7
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/7
+              summary: Removed the adapter's nested submodule checkouts and local
+                lock file, pointed type checking at sibling checkouts, and rewrote
+                the READMEs in the present tense.
+            - pullRequest: 8
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/8
+              summary: Made the --paths selection apply to what the adapter's commands
+                run.
+            - pullRequest: 9
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/9
+              summary: Enforced follow-up rulings in the adapter's pre-merge check.
+            - pullRequest: 10
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/10
+              summary: Renamed the tool from issue-runner to impl-tool throughout
+                the adapter, including its package, config directory, environment
+                variables and console script, with no old names kept.
+            - pullRequest: 11
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/11
+              summary: Ran command tests in-process and memoized command configuration
+                and adapter resolution, cutting test time; the test harness no longer
+                rewrites command arguments.
+            - pullRequest: 12
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/12
+              summary: Moved follow-up enumeration and write-back into a new impl-tool
+                pull-request followups command, which refuses follow-up items that
+                name commits outside the repository.
+            - pullRequest: 13
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/13
+              summary: Moved the adapter's source into a dev_tool namespace directory,
+                so its modules import as dev_tool.src.* with packaging and tool configuration
+                updated to match.
+            - pullRequest: 14
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/14
+              summary: Documented the multi-value --scope and --id flags on followups
+                ls, rule and reset in the pr-followups skill.
+            - pullRequest: 16
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/16
+              summary: Dropped the dev_tool_ prefix from the adapter's packages, so
+                dev_tool_repo_adapter_api is now repo_adapter_api and dev_tool_repo_adapter
+                is now repo_adapter.
+            - pullRequest: 17
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/17
+              summary: Bundled the application configuration, registry files and rule-handler
+                packages into frozen executables, so they run from a built artifact.
+            - pullRequest: 18
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/18
+              summary: Fixed impl-tool's submodule hierarchy section so newly added
+                submodules appear in pull request descriptions, and renamed the session
+                module to recording.
+            - pullRequest: 19
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/19
+              summary: Standardized module structure so sources live under src/, every
+                repository carries a manifest.yml, and single-file modules are supported;
+                the adapter now takes serialized configuration instead of dev-tool
+                models.
+            - pullRequest: 20
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/20
+              summary: Changed build to render PyInstaller invocations from the packaging
+                inputs its caller supplies rather than walking the repository, and
+                lint to run ruff directly on the selected paths with configured excludes.
+            - pullRequest: 21
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/21
+              summary: Updated the shared context checkout at .claude to a newer impl-context
+                revision.
+            - pullRequest: 22
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/22
+              summary: Ran an unnarrowed test suite across cores while a run given
+                paths stays in one process, and passed the worker count on the command
+                line rather than through addopts.
+            - pullRequest: 23
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/23
+              summary: Advanced the shared context to a revision whose pr-followups
+                skill ships started work before ruling on follow-up items.
+            - pullRequest: 24
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/24
+              summary: Anchored the build and dist ignore patterns to the repository
+                root, so source directories named build or dist are no longer ignored.
+            - pullRequest: 25
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/25
+              summary: Advanced the shared context so follow-up text is validated
+                locally when written, against the same rules the pre-merge check enforces.
+            - pullRequest: 26
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/26
+              summary: Added a post-merge workflow that re-runs dependent pull request
+                checks after this repository's pull request merges.
+            - pullRequest: 27
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/27
+              summary: Added tree-shape methods for non-source directories, package
+                names resolved from __init__.py, and declared package data read from
+                pyproject.toml.
+            - pullRequest: 28
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/28
+              summary: Updated the adapter's tests to pass arguments to helpers by
+                keyword, to satisfy the updated lint rules.
+            - pullRequest: 29
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/29
+              summary: 'Made the adapter standalone: its platform dependencies are
+                vendored into lib/, its configuration no longer reaches into sibling
+                checkouts, and it now requires Python 3.13.'
+            - pullRequest: 30
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/30
+              summary: Rewrote two README passages in the present tense; no behaviour
+                changed.
+            - pullRequest: 31
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/31
+              summary: Added a workflow_run trigger to the post-merge workflow, so
+                a waiting submodule is released when the superproject's pre-merge
+                run completes.
+            - pullRequest: 32
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/32
+              summary: Advanced the shared context pin to the revision the other repositories
+                in the tree use.
+            - pullRequest: 33
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/33
+              summary: Added a concurrency group to the post-merge workflow so a newer
+                sweep for a branch cancels an older one still running.
+            - pullRequest: 34
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/34
+              summary: Changed the post-merge workflow to request the sweep from the
+                platform repository instead of performing it in each repository.
+            - pullRequest: 35
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/35
+              summary: Made library modules' third-party requirements readable from
+                pyproject.toml, both inline and through setuptools' dynamic mechanism,
+                and rendered the vendored requirements file that dev vendor consumes.
+            - pullRequest: 36
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/36
+              summary: 'Added INSTRUCTIONS.md documenting the Python working discipline:
+                public boundaries, submodule facades, test placement, generated files,
+                frozen models and TYPE_CHECKING imports.'
+            - pullRequest: 37
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/37
+              summary: Declared the adapter as runtime-resolved with runtimeCoordinate
+                language:python, and documented that it is never installed as a regular
+                package.
+            - pullRequest: 38
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/38
+              summary: Removed the temporary .gitignore rule for the pr-description.yml
+                scratch file.
+            - pullRequest: 39
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/39
+              summary: Moved the lint excludes from a configuration key to a lint
+                argument, so --exclude-path now takes effect.
+            - pullRequest: 40
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/40
+              summary: Renamed the lint method's parameter to the camelCase excludePath;
+                the --exclude-path flag is unchanged.
+            - pullRequest: 41
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/41
+              summary: Trimmed CLAUDE.md to instructions, removing historical narrative.
+            - pullRequest: 42
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/42
+              summary: Documented in the README the dev isolate --tree step an isolated
+                clone needs before vendoring.
+            - pullRequest: 43
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/43
+              summary: Made type generation pick the package a repository is named
+                for by its distribution name when the repository holds several packages.
+            - pullRequest: 44
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/44
+              summary: Added a check, run without executing the package's code, that
+                reports imports of a vendored Python package's own modules that the
+                package does not contain.
+            - pullRequest: 45
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/45
+              summary: Added reporting of path-sourced dependencies from [tool.uv.sources],
+                and ignored the vendoring record at /__req__/.
+            - pullRequest: 46
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/46
+              summary: Stopped overriding pytest's addopts, so a repository's own
+                pytest options apply, and made the type check and test commands run
+                standalone from a clone.
+            - pullRequest: 47
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/47
+              summary: Renamed the adapter's namespace to impl-tool, added build catalog
+                configuration, and changed lint's exclude parameter to a sequence
+                of paths.
+            - pullRequest: 48
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/48
+              summary: Updated the README and INSTRUCTIONS for the renamed PARENT_CATALOG_ROOT
+                variable and for each application's separate API package.
+            - pullRequest: 49
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/49
+              summary: Updated the repo-adapter-api dependency to its new namespace.
+            - pullRequest: 50
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/50
+              summary: Updated the adapter's schema test to import schema types from
+                the schema package root rather than a removed module.
+            - pullRequest: 51
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/51
+              summary: Ignored the anchored /logs/ directory in the adapter's gitignore.
+            - pullRequest: 52
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/52
+              summary: Renamed srcPaths to ownRoots, and made test commands always
+                distribute across cores.
+            - pullRequest: 53
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/53
+              summary: Moved the adapter implementation into the repo_adapter package's
+                __init__.py, removing the repo_adapter.py module.
+            - pullRequest: 54
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/54
+              summary: Consolidated the adapter's skipped directories into one list
+                rooted at /build, /dist, /lib, /.venv and /node_modules, and added
+                ignore rules for the generated .gitignore.
+            - pullRequest: 55
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/55
+              summary: Made generated schema document models carry schemaVersion in
+                their metadata alongside the metadata version.
+            - pullRequest: 56
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/56
+              summary: Listed release_process.md among the shared documents in CLAUDE.md.
+            - pullRequest: 57
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/57
+              summary: Added /.dev-tool/resolved.yml to the generated .gitignore,
+                so the machine-local vendor record stays untracked.
+            - pullRequest: 58
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/58
+              summary: Changed configuration schemaVersion values to the three-part
+                form, 0.0.0-dev.
+            - pullRequest: 59
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/59
+              summary: Added a command catalog ignored as /.command/, and switched
+                catalog references to CATALOG_ROOT in place of PARENT_CATALOG_ROOT.
+            - pullRequest: 61
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/61
+              summary: Removed the @0.0.0 pins from development coordinates, so they
+                float to the source state they resolve to.
+            - pullRequest: 62
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/62
+              summary: 'Updated the documentation for hyphenated checkout directories:
+                impl-tool is checked out at impl-tool and imported as impl_tool.'
+            - pullRequest: 63
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/63
+              summary: Upgraded pydantic to 2.13.5, so the tree installs on Python
+                3.14.
+            - pullRequest: 64
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/64
+              summary: Documented that the adapter reaches a repository through the
+                published catalog, with dev vendor filling /repo-adapter/, which the
+                gitignore now treats as generated.
+            - pullRequest: 65
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/65
+              summary: Moved configuration schemaVersion values to the released 0.0.0
+                form, and marked the pkgmgr catalog store as part of the released
+                tree.
+            - pullRequest: 66
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/66
+              summary: Renamed the adapter's module coordinate from repo_adapter to
+                repo-adapter; its import directory is unchanged.
+            - pullRequest: 67
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/67
+              summary: Translated packaging needs into PyInstaller's flags, renamed
+                the needs to modulesLoadedByName and packagesLoadedByName, and added
+                excludedPackages to keep __tests__ packages out of executables.
+            - pullRequest: 68
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/68
+              summary: Implemented test file detection from the repository's pytest
+                configuration, so tests/ directories and test_*.py files are classified
+                as test dependencies.
+            - pullRequest: 69
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/69
+              summary: Derived an application's definition binding by finding the
+                module that assigns cli_config, and refused an application whose binding
+                is ambiguous.
+            - pullRequest: 71
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/71
+              summary: Reports what a module's submodule_api.py facade imports, so
+                selection can narrow tests below the level of a whole application.
+            - pullRequest: 72
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/72
+              summary: Documented that tests of nested modules belong in those modules'
+                __tests__ directories, and named the TST001 lint rule that enforces
+                it.
+            - pullRequest: 73
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/73
+              summary: 'Added test tiers: __unit__ and __integration__ folders under
+                __tests__, with arguments that skip tiers in pytest runs.'
+            - pullRequest: 74
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/74
+              summary: Documented that external packages are declared at the submodule
+                that imports them rather than at the facade, so dependency attribution
+                stays narrow.
+            - pullRequest: 75
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/75
+              summary: Generated PyInstaller spec files that list obtained package
+                directories as search paths, so executables built from a checkout
+                start.
+            - pullRequest: 76
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/76
+              summary: Changed the gate to start by the gate label on a pull request,
+                so other labels no longer leave a skipped gate check behind.
+            - pullRequest: 78
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/78
+              summary: Uses the renamed RepositoryConfigDocument type from the contract
+                in every adapter method that takes configuration.
+            - pullRequest: 79
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/79
+              summary: Compiled executables with Nuitka standalone instead of bundling
+                with PyInstaller, naming the artifact .bin on POSIX and .exe on Windows.
+            - pullRequest: 80
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/80
+              summary: Split the adapter into a Python language core, language:python-core,
+                and a configuration document, language:python, so another adapter
+                can reuse the core.
+            - pullRequest: 81
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/81
+              summary: Removed the install command from the adapter, leaving sync
+                as its only install verb.
+            - pullRequest: 82
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/82
+              summary: Added a pins workflow that runs on pushes to master and on
+                manual dispatch, calling the superproject's pins job.
+            - pullRequest: 83
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/83
+              summary: The core now states its adapter API version as 0.0.0 instead
+                of reading it from the contract, so the loader's version check can
+                fail.
+            - pullRequest: 84
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/84
+              summary: Split the shared context into client and internal packages;
+                the internal package is obtained beside the client package in .claude.
+            - pullRequest: 85
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/85
+              summary: Declared languageVersions 3.13 and 3.14 on the core, and added
+                language_version, which reads the lowest version a repository's requires-python
+                admits.
+            - pullRequest: 86
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/86
+              summary: Packages under a src/ layout are now named by how they are
+                imported, and the adapter accepts repositories written for Python
+                3.9.
+            - pullRequest: 88
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/88
+              summary: A run given no path now leaves git-ignored paths out, so the
+                tests of vendored libraries are no longer collected.
+            - pullRequest: 89
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/89
+              summary: Added an integration test that runs pytest on a temporary tree
+                to check that the isolated tier refuses tests which start a process.
+            - pullRequest: 90
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/90
+              summary: Rooted the tests directory name at the root, so a tests package
+                deeper in the code is not read as a test directory; the store uri
+                key is renamed to location.
+            - pullRequest: 91
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/91
+              summary: Added reading of the error codes a Python package's source
+                raises, through the core's raised-error-code reader.
+            - pullRequest: 92
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/92
+              summary: Added a bundled PyInstaller form beside the Nuitka build, selected
+                by the form the build is given, so internal releases are bundled rather
+                than compiled.
+            - pullRequest: 93
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/93
+              summary: Set-valued configuration fields are now handed to the core
+                as tuples, with non-source patterns, test directories and test file
+                patterns read as sets.
+            - pullRequest: 94
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/94
+              summary: Compiled each application into one onefile executable, with
+                binaries signed before packing when a signing command is set, instead
+                of a standalone directory.
+            - pullRequest: 95
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/95
+              summary: Read module boundaries through one reader over external_api.py
+                and submodule_api.py, and removed the separate error-code reader.
+            - pullRequest: 96
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/96
+              summary: Typed the adapter's glob fields as globs, and wrote ruff's
+                excludes anchored so the excluded paths match what the glob names.
+            - pullRequest: 97
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/97
+              summary: Marked the pkgmgr configuration as 0.0.0-dev so it can carry
+                a features mapping for application feature flags.
+            - pullRequest: 98
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/98
+              summary: Released the adapter at its first version, 0.0.0, with RELEASE_NOTES.md
+                drafted from its merged pull requests.
+            - pullRequest: 99
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/99
+              summary: Added reading of which generated API commands a module calls,
+                so a consumer's dependency can be narrowed to those commands.
+            - pullRequest: 100
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/100
+              summary: Pre-merge checks read check runs, so a run whose event cannot
+                change the verdict restates the newest finished verdict instead of
+                asking the forge everything again.
+            - pullRequest: 101
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/101
+              summary: 'Generated the gate''s caller workflows from ops-tool configuration:
+                a push no longer starts a gate, and the gate starts by label.'
+            - pullRequest: 102
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/102
+              summary: Rewrote the build README in the present tense, keeping its
+                rules and measured figures without the dated history.
+            - pullRequest: 103
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/103
+              summary: Made no change to the adapter; the supplied diff touched only
+                superproject files, the gate workflow and its configuration.
+            - pullRequest: 104
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/104
+              summary: Generated the pre-merge caller from ops-tool configuration,
+                so it calls the superproject's pre-merge workflow.
+            - pullRequest: 105
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/105
+              summary: A gate can now hold a check that is another tool's command,
+                and the configuration schema is marked 0.0.0-dev.
+            - pullRequest: 106
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/106
+              summary: Imports tree_shape by its absolute package path, so the adapter
+                passes the relative-import rule.
+            - pullRequest: 107
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/107
+              summary: Generated the pins caller from ciWorkflows configuration, naming
+                the superproject and its master branch.
+            - pullRequest: 108
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/108
+              summary: Marked generated __types__ modules as generated in .gitattributes,
+                so review diffs collapse them.
+            - pullRequest: 109
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/109
+              summary: Marked the meta-schema version 0.0.0-dev in the three documents
+                that restate it, after the persisted flag was added.
+            - pullRequest: 110
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/110
+              summary: Moved the configuration schemaVersion to 0.1.0-dev, so the
+                configuration is migrated to the new schema version.
+            - pullRequest: 111
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/111
+              summary: Renamed the release commands in the docs to ops release project
+                bump, populate, submit and run.
+            - pullRequest: 112
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/112
+              summary: Compiled builds now record the unpack directory in unpacks-into.txt
+                beside the executable.
+            - pullRequest: 113
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/113
+              summary: Renamed pkgmgr to pkg-tool across the adapter's docs, store
+                directory and build naming example.
+            - pullRequest: 114
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/114
+              summary: Test runs now fail a test that writes outside the temporary
+                directory, naming the path, through a pytest plugin loaded in every
+                tier.
+            - pullRequest: 115
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/115
+              summary: Compiled builds keep the Nuitka compiler cache under the build's
+                scratch path rather than the user's profile, unless a cache directory
+                is already named.
+            - pullRequest: 116
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/116
+              summary: Named the dependency groups detectedTest and detectedDev in
+                camelCase, and made the Invocation type local to the adapter.
+            - pullRequest: 117
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/117
+              summary: Runs the gate's build and test jobs on the 8-core runner, as
+                set in ciWorkflows.runners.
+            - pullRequest: 118
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/118
+              summary: Runs the gate's checks job on the 8-core runner alongside build
+                and test.
+            - pullRequest: 119
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/119
+              summary: Ignores local application configuration overlays (*.local.yml)
+                in the generated gitignore.
+            - pullRequest: 120
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/120
+              summary: Moved the adapter's configuration under .hyperfoundry, in dev,
+                ops and pkgman subfolders, and a compiled build's unpack location
+                can sit under a product's data directory.
+            - pullRequest: 121
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/121
+              summary: Renamed pkg-tool to pkgman in the adapter's configuration,
+                docs and build naming, with the store directory now .pkgman.
+            - pullRequest: 122
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/122
+              summary: A compiled build's driver gives the packager only the import
+                paths of the packages it obtained, dropping any PYTHONPATH the caller
+                inherited.
+            - pullRequest: 123
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/123
+              summary: Renamed the shared documents repository to context, and vendored
+                its packages as context:public, context:skills and context:internal.
+            - pullRequest: 124
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/124
+              summary: Split the shared context by product; the repository's own context
+                moved into .hyperfoundry/context, replacing the root CLAUDE.md.
+            - pullRequest: 125
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/125
+              summary: Read path-typed command inputs and schema fields as Path rather
+                than string, and dropped the wrappers that converted them.
+            - pullRequest: 126
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/126
+              summary: The pytest tool can write the node id of each failed test,
+                and each file that could not be collected, to a file given by --failure-report.
+            - pullRequest: 127
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/127
+              summary: Named the superproject as owner of the ci gate policy in the
+                ops configuration's header comment, in place of ops-tool's default.
+            - pullRequest: 128
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/128
+              summary: Declared uv as the adapter's one requirement, with a version
+                check and install commands for Linux and a GitHub Actions setup for
+                GitHub.
+            - pullRequest: 129
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/129
+              summary: Passed --force-exclude to lint and format, so ruff's excludes
+                apply to named paths and generated files are not reformatted by narrowed
+                runs.
+            - pullRequest: 130
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/130
+              summary: Regenerated the ignore file from configuration, adding vendoredTrees
+                so .claude is ignored in a clean checkout without reading the vendor
+                record.
+            - pullRequest: 131
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/131
+              summary: Added a setup command that installs the dev dependency group
+                with --inexact, so the gate's tools are present before the gate runs.
+            - pullRequest: 132
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/132
+              summary: Renamed the ops ci commands in the workflows and docs to workflow
+                gen, workflow caller-gen, run start and job announce.
+            - pullRequest: 133
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/133
+              summary: Folded setup into sync so one install syncs the whole lock,
+                and dev setup now obtains uv with a version check.
+            - pullRequest: 134
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/134
+              summary: Added reporting of the environment variables that Python source
+                reads, through the core's read_environment.
+            - pullRequest: 135
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/135
+              summary: Pins merges into release branches matching release/* the way
+                master's pins are, excluding release/cut-* branches.
+            considerations: []
           dependencies:
           - coordinate: logger:logger@0.1.0
             sha: d1f897cc44daa5704b9a5f02ac79c755465d98fd
