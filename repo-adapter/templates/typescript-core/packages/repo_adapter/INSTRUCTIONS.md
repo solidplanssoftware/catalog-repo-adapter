@@ -73,6 +73,7 @@ The scanner knows strings, template literals with their `${}` holes, and regular
 - **No boundary file.** `read_boundary` answers `None`. A TypeScript module's public surface is whatever its entry point exports, and the framework reads no `external_api` or facade file for it.
 - **No API calls.** `read_api_calls` answers nothing. A TypeScript module calls no application's generated API package.
 - **No packaging or generated types.** The core does not take the `packaging` or `types` features. npm builds and installs the packages, and the framework neither renders a requirements file nor generates TypeScript types.
+- **No environment reads.** The core does not take the `environment` feature, so `dev environment list` refuses it by name. It is asked only of a module an application runs, and a TypeScript repository this core reads declares no application.
 
 ## Directories that hold no source
 

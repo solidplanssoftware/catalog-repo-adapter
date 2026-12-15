@@ -314,7 +314,7 @@ def _lowest_admitted(*, spec: str) -> str | None:
 class TypeScriptCore:
     """The TypeScript language core every TypeScript document configures."""
 
-    apiVersion = "0.0.0"
+    apiVersion = "0.1.0"
     language = "typescript"
     # Run on the website repository, whose lock file pins typescript 6.0.3.
     languageVersions = "6.0"
