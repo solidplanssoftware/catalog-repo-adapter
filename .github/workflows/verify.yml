@@ -3,12 +3,14 @@
 # run the command again; its `--validate` refuses a copy that has fallen behind.
 #
 # The catalogs' merge check: every release a pull request carries must name a
-# commit on its source repository's default branch. `ops release catalog
+# commit on its own branch or the line it was cut from. `ops release catalog
 # verify` makes the check; it runs from a checkout of the tree, whose root runs
-# every application in it directly. The same job holds this repository's
-# workflows to what `ops release catalog gen` writes from its configuration, so a
-# workflow edited by hand, or configuration nothing was generated from, does
-# not merge.
+# every application in it directly, at the branch of the release the pull
+# request files, so a release is checked by its own tooling, and at
+# `catalogWorkflows.tree.ref` for one that files none. The same job holds this
+# repository's workflows to what `ops release catalog gen` writes from its
+# configuration, so a workflow edited by hand, or configuration nothing was
+# generated from, does not merge; and a release to changing neither.
 #
 # It acts as the tree's CI app, from the `CI_APP_ID` variable and the
 # `CI_APP_PRIVATE_KEY` secret this repository holds: a token minted as the
@@ -42,6 +44,20 @@ jobs:
         with:
           path: catalogs
           fetch-depth: 0
+      - name: read the line of the release the run is for
+        id: line
+        shell: bash
+        run: |
+          set -euo pipefail
+          line=""
+          if [ -z "$line" ]; then
+            line="$(git -C catalogs log --format=%B HEAD^1..HEAD 2> /dev/null | tr -d '\r' | sed -nE 's/^Release branch: //p; s/^Cut from: (release\/.*)$/\1/p' | head -n 1 || true)"
+          fi
+          if [ -z "$line" ]; then
+            line="$(git -C catalogs log --format=%B HEAD^1..HEAD 2> /dev/null | tr -d '\r' | sed -n 's/^Cut from: //p' | head -n 1 || true)"
+          fi
+          echo "ref=$line" >> "$GITHUB_OUTPUT"
+          echo "the tree is read at: ${line:-its configured branch, for no release}"
       - name: fetch the branch the pull request targets
         run: git -C catalogs fetch origin "${{ github.event.pull_request.base.ref }}"
       - name: act as the tree's CI app
@@ -56,7 +72,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: '${{ vars.CATALOG_TREE_REPOSITORY }}'
-          ref: 'master'
+          ref: ${{ steps.line.outputs.ref || 'release/0.2.0' }}
           path: platform
           submodules: true
           token: ${{ steps.app.outputs.token }}
@@ -65,7 +81,22 @@ jobs:
           TOKEN: ${{ steps.app.outputs.token }}
         run: git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
       - uses: astral-sh/setup-uv@v5
+      # The workflows belong to these catalogs and to no release, so one
+      # branch of the tree writes them, `catalogWorkflows.tree.ref`, and a
+      # release made on an older line would write others. A release changes
+      # neither them nor their configuration, so it is held to that instead.
+      - name: hold a release to changing no workflow
+        if: steps.line.outputs.ref != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          changed="$(git -C catalogs diff --name-only "origin/${{ github.event.pull_request.base.ref }}...HEAD" -- .github .hyperfoundry/ops)"
+          if [ -n "$changed" ]; then
+            echo "::error::the pull request files a release and changes these catalogs' workflows or configuration as well: $(printf '%s' "$changed" | tr '\n' ' ')-- change them in a pull request of their own"
+            exit 1
+          fi
       - name: hold the workflows to the configuration
+        if: steps.line.outputs.ref == ''
         working-directory: platform
         env:
           CATALOG_ROOT: ${{ github.workspace }}/platform
