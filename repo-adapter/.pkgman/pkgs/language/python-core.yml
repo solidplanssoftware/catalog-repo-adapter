@@ -1,4 +1,4 @@
-schemaVersion: 0.0.0
+schemaVersion: 0.1.0
 pkgs:
   language:
     python-core:
@@ -997,6 +997,36 @@ pkgs:
             sha: ec27937ce5d804eb2bf030be43ec48f28afd5d4d
           - coordinate: type:type@0.1.0
             sha: 68d7e9c5161903d06aabf3d89330bab4fdc7da63
+          audience: public
+          languageVersions:
+          - '3.9'
+          - '3.14'
+        0.2.0-rehearsal.6:
+          label: python-core
+          name: python-core
+          type: local
+          path: language/python-core/0.2.0-rehearsal.6
+          version: 0.2.0-rehearsal.6
+          sha: bfbf1314b614100671889a9329b54d2af8175d4d
+          shaKind: commit
+          registeredAt: 2026-12-20T13:45:47+00:00[UTC]
+          dependencies:
+          - coordinate: logger:logger@0.2.0-rehearsal.6
+            sha: 2e03f2d21581ea1c4505efb093d92cb6d986c055
+          - coordinate: logger:logger-pwsh@0.2.0-rehearsal.6
+            sha: dd7e5e7e37de3944e63b1954862a5c156dec4628
+          - coordinate: logger:logger-sh@0.2.0-rehearsal.6
+            sha: d9ade5b08f53673535021042b37e799e7d71b41b
+          - coordinate: manifest:manifest@0.2.0-rehearsal.6
+            sha: 911834294996d5a130caea623c4b9fb1ad970daf
+          - coordinate: process:process@0.2.0-rehearsal.6
+            sha: c2b9884bf0abc347c6f1c83ed1526fbbada92d61
+          - coordinate: repo-adapter-api:repo-adapter-api@0.2.0-rehearsal.6
+            sha: 1930ccbaf7d3669e33c147604d6ce2fe211fddbb
+          - coordinate: schema:schema@0.2.0-rehearsal.6
+            sha: d769b46cf4c476679b53a6f97b25f618c36a2c1d
+          - coordinate: type:type@0.2.0-rehearsal.6
+            sha: 621df4c6377dca17242fb5df492f712422e46eb5
           audience: public
           languageVersions:
           - '3.9'
