@@ -1,4 +1,4 @@
-schemaVersion: 0.0.0
+schemaVersion: 0.1.0
 pkgs:
   language:
     python:
@@ -997,6 +997,36 @@ pkgs:
             sha: ec27937ce5d804eb2bf030be43ec48f28afd5d4d
           - coordinate: type:type@0.1.0
             sha: 68d7e9c5161903d06aabf3d89330bab4fdc7da63
+          audience: public
+          languageVersions:
+          - '3.9'
+          - '3.14'
+        0.2.0-rehearsal.9:
+          label: python
+          name: python
+          type: local
+          path: language/python/0.2.0-rehearsal.9
+          version: 0.2.0-rehearsal.9
+          sha: 64ecd0dd0f3aaa5808ddea5a077b2586a35c0b7c
+          shaKind: commit
+          registeredAt: 2026-12-21T15:10:13+00:00[UTC]
+          dependencies:
+          - coordinate: logger:logger@0.2.0-rehearsal.9
+            sha: fee483bb4bc7acc6dd9970d3abe3159eb4593554
+          - coordinate: logger:logger-pwsh@0.2.0-rehearsal.9
+            sha: cfd158f071d721ba6036736c64cd7a81e58fa84b
+          - coordinate: logger:logger-sh@0.2.0-rehearsal.9
+            sha: f3b718743a5ca1ee06d794e5b096af9030b18b2f
+          - coordinate: manifest:manifest@0.2.0-rehearsal.9
+            sha: 9d6f70c89ae3344e27554a67f0f44b6bfb0ca0c0
+          - coordinate: process:process@0.2.0-rehearsal.9
+            sha: 65d8ef8a2abbc5e2cb400d6919287721ad5f5a31
+          - coordinate: repo-adapter-api:repo-adapter-api@0.2.0-rehearsal.9
+            sha: 49df81601d6b79a664bf12b9b5f855a8214aca25
+          - coordinate: schema:schema@0.2.0-rehearsal.9
+            sha: deac72258436283ff58ee533b3e0dda3a50a2cd1
+          - coordinate: type:type@0.2.0-rehearsal.9
+            sha: e5af2242c455b969e7bc24dc56d7545a3fd397e6
           audience: public
           languageVersions:
           - '3.9'
