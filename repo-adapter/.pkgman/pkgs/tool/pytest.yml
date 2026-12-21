@@ -1,4 +1,4 @@
-schemaVersion: 0.0.0
+schemaVersion: 0.1.0
 pkgs:
   tool:
     pytest:
@@ -573,4 +573,31 @@ pkgs:
             sha: ec27937ce5d804eb2bf030be43ec48f28afd5d4d
           - coordinate: type:type@0.1.0
             sha: 68d7e9c5161903d06aabf3d89330bab4fdc7da63
+          audience: public
+        0.2.0-rehearsal.8:
+          label: pytest
+          name: pytest
+          type: local
+          path: tool/pytest/0.2.0-rehearsal.8
+          version: 0.2.0-rehearsal.8
+          sha: 6d9ab163e262a4e9eade548325a1364f1cd10ddd
+          shaKind: commit
+          registeredAt: 2026-12-21T00:14:23+00:00[UTC]
+          dependencies:
+          - coordinate: logger:logger@0.2.0-rehearsal.8
+            sha: f111766f9f51980932fcabc8a340f921f792d2fb
+          - coordinate: logger:logger-pwsh@0.2.0-rehearsal.8
+            sha: 4be19fb646d2a386655681bc8925c50cc302d1f9
+          - coordinate: logger:logger-sh@0.2.0-rehearsal.8
+            sha: d2dacf5d818bdd1dd067c910c309500e9844e9f7
+          - coordinate: manifest:manifest@0.2.0-rehearsal.8
+            sha: 2190095fe6f966ebfbf63f962b2ce81e0ead007c
+          - coordinate: process:process@0.2.0-rehearsal.8
+            sha: f2730f9fa7ec27427301e2f4269a8fc4d857e284
+          - coordinate: repo-adapter-api:repo-adapter-api@0.2.0-rehearsal.8
+            sha: 2ec6176e0fa7de1e1e09c6251a2eade298506b5b
+          - coordinate: schema:schema@0.2.0-rehearsal.8
+            sha: 966005eebe06e5167a50155bd4b301ed6c0e8eda
+          - coordinate: type:type@0.2.0-rehearsal.8
+            sha: 972ee7ad5ff3344f1b0013fab7c6efc8fc70e102
           audience: public
