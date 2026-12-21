@@ -583,6 +583,58 @@ pkgs:
           sha: 4f14a1d77d056ed2c4db9e843066f40166c90cdc
           shaKind: commit
           registeredAt: 2026-12-21T20:32:15+00:00[UTC]
+          releaseNotes:
+            since: 1472ad99292d3501ba5d29307809e1655e2d747c
+            changes:
+            - pullRequest: 139
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/139
+              summary: Cut the python@0.1.0 release, recording the adapter's changes
+                to date in its changelog as the repository's first release.
+            - pullRequest: 141
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/141
+              summary: Merged the 0.1.0 release line back into master now that python@0.1.0
+                is tagged, so master carries the release.
+            - pullRequest: 142
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/142
+              summary: Made the post-merge pins run start on pushes to maintenance
+                lines (maint/*), so a patch merged on a maintenance line moves the
+                pins that point at it.
+            - pullRequest: 143
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/143
+              summary: Named vendored types in their full dotted form, counting a
+                directory without __init__.py inside a regular package as part of
+                that package's name, and made the build refuse, before packaging,
+                any package its environment cannot import, exiting with code 64.
+            - pullRequest: 144
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/144
+              summary: Deleted the repository's conventions.md and tools.md context
+                documents, which held nothing that was true of the repository alone.
+            - pullRequest: 145
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/145
+              summary: Moved INSTRUCTIONS.md into the core's package at packages/repo_adapter/,
+                so each built archive and vendored copy of python-core carries the
+                Python working discipline it describes, and revised its citations
+                to name the documents they mean.
+            - pullRequest: 146
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/146
+              summary: Rewrote the shipped manifest and adapter comments so each states
+                what a field means or why it holds its value, dropping dated rulings,
+                history and issue references, with no value changed.
+            - pullRequest: 147
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/147
+              summary: Updated the schema unit test to build schemaVersion as a stamp
+                rather than a plain version, so it checks the stamp type the model
+                now holds.
+            - pullRequest: 148
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/148
+              summary: Rewrote comments and docstrings in the shipped Python source
+                to state what the code does or why, dropping dated rulings, history
+                and issue references, with no behavior changed.
+            - pullRequest: 149
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/149
+              summary: Set the project's version to its last release, 0.1.0, in place
+                of 0.1.0-dev, which the version type no longer accepts.
+            considerations: []
           dependencies:
           - coordinate: logger:logger@0.2.0-rehearsal.10
             sha: d0d6fa87c49515642ac5291f696cf7a10e945a2f
