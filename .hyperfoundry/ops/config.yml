@@ -8,13 +8,13 @@
 catalogWorkflows:
   generate:
   - verify
+  branch: rehearsal/10/master
   tree:
-    repositoryVariable: 'CATALOG_TREE_REPOSITORY'
-    # release/0.2.0 until that release merges back into master, whose ops-tool
-    # predates the generator these workflows are written and checked with (the
-    # owner's choice of 2026-12-16, as OPS-0000148 made it for the release
-    # catalogs); master again once it has.
+    repositoryVariable: CATALOG_TREE_REPOSITORY
     ref: release/0.2.0
-  # The tree states `>=3.13` and pins nothing, so uv would take the newest
-  # Python, which its pinned pydantic-core cannot build for.
+    environment: {}
+  ops: uv run python -m ops_tool.src.app
   python: '3.13'
+  runner: ubuntu-latest
+  compileJobs: platform
+  releaseDispatch: false
