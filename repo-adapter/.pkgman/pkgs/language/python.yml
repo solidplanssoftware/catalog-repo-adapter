@@ -1010,6 +1010,58 @@ pkgs:
           sha: 64ecd0dd0f3aaa5808ddea5a077b2586a35c0b7c
           shaKind: commit
           registeredAt: 2026-12-21T15:10:13+00:00[UTC]
+          releaseNotes:
+            since: 1472ad99292d3501ba5d29307809e1655e2d747c
+            changes:
+            - pullRequest: 139
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/139
+              summary: Released python@0.1.0, the adapter's first release, by merging
+                its release branch with the changes its release notes list
+            - pullRequest: 141
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/141
+              summary: Merged the 0.1.0 release line back into master once its release
+                was tagged, so master carries the released code
+            - pullRequest: 142
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/142
+              summary: Made the post-merge pins run start on pushes to maint/* lines,
+                so a patch merged on a maintenance line moves the pins that point
+                at it
+            - pullRequest: 143
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/143
+              summary: Named vendored types packages inside regular packages by their
+                full dotted name, and made the build refuse, with exit code 64, any
+                package it cannot import, naming it before packaging starts
+            - pullRequest: 144
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/144
+              summary: Deleted the repository's two context documents, conventions.md
+                and tools.md, which had nothing left that was true of this repository
+                alone
+            - pullRequest: 145
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/145
+              summary: Moved INSTRUCTIONS.md into the core's package at packages/repo_adapter/,
+                so built archives and vendored copies now carry the file, and reworded
+                its citations to name the documents they mean
+            - pullRequest: 146
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/146
+              summary: Rewrote the comments in the shipped adapter.yml and manifest.yml
+                so they state only what each field means or why it holds its value,
+                changing no value
+            - pullRequest: 147
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/147
+              summary: Made a document's schema version a stamp that is either a released
+                version or a 12-digit content digest, and removed the -dev marker
+                stamp and the machinery that restamped it
+            - pullRequest: 148
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/148
+              summary: Removed narrated rulings, dates, history and issue or pull
+                request references from comments and docstrings in the shipped Python
+                source, changing no code
+            - pullRequest: 149
+              url: https://github.com/solidplanssoftware/repo-adapter-python/pull/149
+              summary: Set the project's version to 0.1.0 instead of 0.1.0-dev, since
+                the version type no longer accepts a -dev marker and holds only a
+                -rehearsal.<n> pre-release suffix
+            considerations: []
           dependencies:
           - coordinate: logger:logger@0.2.0-rehearsal.9
             sha: fee483bb4bc7acc6dd9970d3abe3159eb4593554
