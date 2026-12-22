@@ -1,4 +1,4 @@
-schemaVersion: 0.0.0
+schemaVersion: 0.1.0
 pkgs:
   language:
     python-core:
@@ -997,6 +997,36 @@ pkgs:
             sha: ec27937ce5d804eb2bf030be43ec48f28afd5d4d
           - coordinate: type:type@0.1.0
             sha: 68d7e9c5161903d06aabf3d89330bab4fdc7da63
+          audience: public
+          languageVersions:
+          - '3.9'
+          - '3.14'
+        0.2.0:
+          label: python-core
+          name: python-core
+          type: local
+          path: language/python-core/0.2.0
+          version: 0.2.0
+          sha: 5d446f5a9f15435a9a65aad0f0ba44c481f61b50
+          shaKind: commit
+          registeredAt: 2026-12-22T05:56:45+00:00[UTC]
+          dependencies:
+          - coordinate: logger:logger@0.2.0
+            sha: f1b95bf039ef11ac7f63413556be4605e50bb831
+          - coordinate: logger:logger-pwsh@0.2.0
+            sha: 2e0b9c81faa4dc8840b2b6f2b65dedcf51079b1c
+          - coordinate: logger:logger-sh@0.2.0
+            sha: eb860f2b8fcf9cb23b3f2ceb3a29ec9e1e271f1b
+          - coordinate: manifest:manifest@0.2.0
+            sha: 893f4330cee92ea8c38488b914883f4ef7bdeaab
+          - coordinate: process:process@0.2.0
+            sha: 9a712ac28cfc7e6233835fdc87f3aaee43484b3d
+          - coordinate: repo-adapter-api:repo-adapter-api@0.2.0
+            sha: 3ba8305db871a4581f1d37e4fd9a7a789cd21c47
+          - coordinate: schema:schema@0.2.0
+            sha: b0117f843e81ccf87739f460c1e6ca9033b91895
+          - coordinate: type:type@0.2.0
+            sha: 847d7d79f28a7859d2d17446a7b89e57b30f7ebd
           audience: public
           languageVersions:
           - '3.9'
