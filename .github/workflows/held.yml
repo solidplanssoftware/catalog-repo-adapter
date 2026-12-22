@@ -50,7 +50,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: '${{ vars.CATALOG_TREE_REPOSITORY }}'
-          ref: 'release/0.2.0'
+          ref: 'master'
           path: platform
           submodules: true
           token: ${{ steps.app.outputs.token }}
